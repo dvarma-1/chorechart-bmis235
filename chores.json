@@ -1,0 +1,14 @@
+{
+  "roommates": ["Diya", "Roommate 2", "Roommate 3"],
+
+  "chores": [
+    { "name": "Unload the dish rack", "frequency": "daily" },
+    { "name": "Take out the trash", "frequency": "every2days" },
+    { "name": "Clean the bathroom", "frequency": "weekly" }
+  ],
+
+  "rotationStart": "2026-12-06",
+  "timezone": "America/New_York",
+  "ntfyServer": "https://ntfy.sh",
+  "ntfyTopicPrefix": "chores-918c1b5fd22d"
+}
