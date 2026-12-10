@@ -98,7 +98,7 @@ td.chores .freq { white-space: nowrap; }
 section.box a:not(.button) { color: var(--accent); font-weight: 600; }
 
 /* Presentation page: the two clickable cards */
-.link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .link-card {
   display: flex; flex-direction: column; gap: 0.4rem;
   padding: 1.4rem 1.5rem; border-radius: 12px;
