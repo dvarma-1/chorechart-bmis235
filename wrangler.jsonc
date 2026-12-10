@@ -1,6 +1,0 @@
-{
-  // Cloudflare Workers settings: serve this repository as a static website.
-  "name": "chorechart-bmis235",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
-}
