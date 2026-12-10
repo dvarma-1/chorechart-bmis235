@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chore Chart</title>
+  <style>
+    :root {
+      --accent: #b8336a;
+      --accent-light: #fce4ef;
+      --ink: #222;
+      --muted: #666;
+      --line: #f3c6d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #fff6fa;
+      line-height: 1.5;
+    }
+    header, footer { padding: 1rem 1.5rem; background: var(--accent); color: #fff; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 0.2rem 0 0; opacity: 0.85; }
+    header a.home { color: #fff; opacity: 0.85; font-size: 0.9rem; text-decoration: none; }
+    header a.home:hover { opacity: 1; text-decoration: underline; }
+    main { flex: 1; width: 100%; max-width: 48rem; margin: 0 auto; padding: 1.5rem; }
+    footer { text-align: center; font-size: 0.9rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .card ul { margin: 0; padding-left: 1.1rem; }
+    .card li { margin: 0.25rem 0; }
+    .freq { color: var(--muted); font-size: 0.85rem; }
+    .today {
+      display: inline-block; margin-left: 0.3rem; padding: 0 0.45rem; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600;
+    }
+    .none { color: var(--muted); font-style: italic; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
+    th { background: var(--accent-light); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .subscribe code { background: var(--accent-light); padding: 0.1rem 0.35rem; border-radius: 4px; word-break: break-all; }
+    .subscribe ol { padding-left: 1.2rem; }
+    .error { background: #fde8e8; border: 1px solid #f5b5b5; padding: 1rem; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="home" href="./">&larr; Project home</a>
+    <h1>Chore Chart</h1>
+    <p id="week-range">Loading…</p>
+  </header>
+
+  <main>
+    <div id="app"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Diya Varma</p>
+  </footer>
+
+  <script type="module">
+    import {
+      FREQUENCY_LABELS, addDays, assignments, isDueOn, jobAssignments, todayIn, topicFor, validate, weekStart,
+    } from "./rotation.js";
+
+    const app = document.getElementById("app");
+
+    function el(tag, attrs = {}, ...children) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      for (const c of children) node.append(c);
+      return node;
+    }
+
+    function prettyDate(day, opts = { weekday: "short", month: "short", day: "numeric" }) {
+      return new Date(day + "T12:00:00Z").toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+    }
+
+    function personCards(config, day, markToday) {
+      const week = assignments(config, day);
+      const cards = el("div", { class: "cards" });
+      for (const person of config.roommates) {
+        const mine = week.filter((c) => c.people.includes(person));
+        const list = el("ul");
+        for (const c of mine) {
+          const partners = c.people.filter((p) => p !== person);
+          const withText = partners.length ? ` · with ${partners.join(" & ")}` : "";
+          const item = el("li", {}, c.name, " ", el("span", { class: "freq" }, `· ${FREQUENCY_LABELS[c.frequency].toLowerCase()}${withText}`));
+          if (markToday && isDueOn(config, c, day) && c.frequency !== "weekly") item.append(el("span", { class: "today" }, "today"));
+          list.append(item);
+        }
+        cards.append(el("div", { class: "card" }, el("h3", {}, person), mine.length ? list : el("p", { class: "none" }, "Nothing this week")));
+      }
+      return cards;
+    }
+
+    function rotationTable(config, day, weeks) {
+      const start = weekStart(config, day);
+      const head = el("tr", {}, el("th", {}, "Chores"));
+      const starts = Array.from({ length: weeks }, (_, i) => addDays(start, i * 7));
+      for (const s of starts) head.append(el("th", {}, `Week of ${prettyDate(s, { month: "short", day: "numeric" })}`));
+      const body = el("tbody");
+      config.jobs.forEach((job, j) => {
+        const label = el("td");
+        job.chores.forEach((chore, k) => {
+          if (k) label.append(el("br"));
+          const name = chore.alternates ? chore.alternates.join(" / ") : chore.name;
+          const freq = chore.alternates ? "alternates weekly" : FREQUENCY_LABELS[chore.frequency].toLowerCase();
+          label.append(name, " ", el("span", { class: "freq" }, `· ${freq}`));
+        });
+        const row = el("tr", {}, label);
+        for (const s of starts) row.append(el("td", {}, jobAssignments(config, s)[j].person));
+        body.append(row);
+      });
+      return el("table", {}, el("thead", {}, head), body);
+    }
+
+    function subscribeSection(config) {
+      const server = config.ntfyServer.replace(/\/$/, "");
+      const list = el("ul");
+      for (const person of config.roommates) {
+        const topic = topicFor(config, person);
+        list.append(el("li", {}, el("strong", {}, person), ": ", el("code", {}, topic)));
+      }
+      return el("section", { class: "subscribe" },
+        el("h2", {}, "Get reminders on your phone"),
+        el("ol", {},
+          el("li", {}, "Install the free ", el("strong", {}, "ntfy"), " app (App Store or Google Play)."),
+          el("li", {}, "Tap ", el("strong", {}, "+"), ", and subscribe to your own topic below", server === "https://ntfy.sh" ? "." : ` on the server ${server}.`),
+          el("li", {}, "You'll get your week's chores every Sunday morning, plus a reminder on each day a daily or every-2-days chore is yours.")),
+        list);
+    }
+
+    try {
+      const config = await (await fetch("./chores.json", { cache: "no-store" })).json();
+      const problems = validate(config);
+      if (problems.length) throw new Error(problems.join(" "));
+
+      const today = todayIn(config.timezone);
+      const start = weekStart(config, today);
+      document.getElementById("week-range").textContent =
+        `This week: ${prettyDate(start)} – ${prettyDate(addDays(start, 6))}`;
+
+      app.append(
+        el("h2", {}, `Today is ${prettyDate(today, { weekday: "long", month: "long", day: "numeric" })}`),
+        personCards(config, today, true),
+        el("h2", {}, "Next week"),
+        personCards(config, addDays(start, 7), false),
+        el("h2", {}, "Upcoming rotation"),
+        rotationTable(config, today, 4),
+        subscribeSection(config),
+      );
+    } catch (err) {
+      app.append(el("div", { class: "error" }, "Couldn't load the chore chart: " + err.message));
+    }
+  </script>
+</body>
+</html>
