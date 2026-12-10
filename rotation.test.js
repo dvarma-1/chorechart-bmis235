@@ -45,6 +45,19 @@ test("air fryer and towels/bath mats switch every other week", () => {
   assert.equal(extra(3), "Wash the communal towels and bath mats");
 });
 
+test("everyone takes turns on both the air fryer and the towels", () => {
+  const got = {};
+  for (let w = 0; w < 12; w++) {
+    const job = jobAssignments(real, sunday(w))[5];
+    const name = choresOf(job.person, sunday(w)).find((n) => !n.includes("bathroom"));
+    (got[job.person] ||= []).push(name);
+  }
+  for (const person of real.roommates) {
+    assert.equal(got[person].length, 2);
+    assert.notEqual(got[person][0], got[person][1], `${person} got ${got[person]}`);
+  }
+});
+
 test("trash is due every other day, across week boundaries", () => {
   const trash = { frequency: "every2days" };
   const due = [13, 14, 15, 16, 17, 18, 19, 20, 21].map((d) => isDueOn(real, trash, `2026-12-${d}`));
