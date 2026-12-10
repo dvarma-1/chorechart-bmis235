@@ -1,0 +1,108 @@
+:root {
+  --accent: #b8336a;
+  --accent-dark: #9c2a59;
+  --accent-light: #fce4ef;
+  --ink: #222;
+  --muted: #666;
+  --line: #f3c6d9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #fff6fa;
+  line-height: 1.55;
+}
+
+/* Navigation banner, on every page */
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.banner-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; white-space: nowrap; }
+.banner nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.banner nav a {
+  display: block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.banner nav a:hover { background: var(--accent-dark); }
+.banner nav a[aria-current="page"] { background: #fff; color: var(--accent); font-weight: 600; }
+
+main { flex: 1; width: 100%; max-width: 48rem; margin: 0 auto; padding: 1.5rem; }
+main.wide { max-width: 60rem; }
+h1 { margin: 0.5rem 0 0.25rem; font-size: 1.7rem; }
+.subtitle { margin: 0 0 1.25rem; color: var(--muted); }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+footer { padding: 1rem 1.5rem; background: var(--accent); color: #fff; text-align: center; font-size: 0.9rem; }
+
+/* Home page sections */
+section.box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+section.box h2 { margin: 0 0 0.5rem; font-size: 1rem; letter-spacing: 0.08em; color: var(--accent); }
+section.box p { margin: 0.5rem 0; }
+section.box ul, section.box ol { margin: 0.5rem 0; padding-left: 1.2rem; }
+.button { display: inline-block; margin: 0.5rem 0.5rem 0 0; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--accent-dark); }
+.label { font-weight: 600; }
+
+/* Chore cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.card ul { margin: 0; padding-left: 1.1rem; }
+.card li { margin: 0.25rem 0; }
+.freq { color: var(--muted); font-size: 0.85rem; }
+.today { display: inline-block; margin-left: 0.3rem; padding: 0 0.45rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.none { color: var(--muted); font-style: italic; }
+
+/* Rotation table */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--accent-light); font-weight: 600; white-space: nowrap; }
+td.person { white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+th.current, td.current { background: #fff0f6; font-weight: 600; }
+
+/* Reminders page */
+code { background: var(--accent-light); padding: 0.1rem 0.35rem; border-radius: 4px; word-break: break-all; }
+.topics { list-style: none; padding: 0 !important; }
+.topics li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.topics li:last-child { border-bottom: none; }
+
+.error { background: #fde8e8; border: 1px solid #f5b5b5; padding: 1rem; border-radius: 10px; }
+
+td.chores { min-width: 16rem; }
+td.chores .freq { white-space: nowrap; }
+section.box a:not(.button) { color: var(--accent); font-weight: 600; }
+
+/* Phones: keep the banner to one scrollable row so it doesn't cover the page */
+@media (max-width: 600px) {
+  .banner-inner { flex-wrap: nowrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
+  .brand { display: none; }
+  .banner nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .banner nav ul { flex-wrap: nowrap; }
+  .banner nav a { padding: 0.35rem 0.7rem; font-size: 0.95rem; }
+  main { padding: 1rem; }
+}

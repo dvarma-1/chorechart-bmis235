@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get reminders · Chore Chart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <a class="brand" href="./">Chore Chart</a>
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="chart.html">This week</a></li>
+          <li><a href="next-week.html">Next week</a></li>
+          <li><a href="rotation.html">Upcoming rotation</a></li>
+          <li><a href="reminders.html" aria-current="page">Get reminders</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main data-page="reminders">
+    <h1>Get reminders on your phone</h1>
+    <p class="subtitle">Reminders come through ntfy, a free notification app. No account needed.</p>
+
+    <section class="box">
+      <h2>SET IT UP</h2>
+      <ol>
+        <li>Install the free <strong>ntfy</strong> app from the App Store or Google Play.</li>
+        <li>Open it and tap <strong>+</strong> to subscribe to a topic.</li>
+        <li>Type in <strong>your own</strong> topic from the list below, exactly as shown, and tap <strong>Subscribe</strong>.</li>
+        <li>Allow notifications from ntfy when your phone asks.</li>
+      </ol>
+    </section>
+
+    <section class="box" id="topics">
+      <h2>YOUR TOPIC</h2>
+    </section>
+
+    <section class="box">
+      <h2>WHAT YOU'LL GET</h2>
+      <ul>
+        <li><span class="label">Every Sunday morning:</span> your chores for the week, and who you share a bathroom with.</li>
+        <li><span class="label">Daily chores</span> (dish rack, counter and table, sink): a reminder every morning.</li>
+        <li><span class="label">Trash:</span> a reminder every other morning.</li>
+      </ul>
+      <p>Tapping a notification opens the <a href="chart.html">This week</a> page.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Diya Varma</p>
+  </footer>
+  <script type="module" src="pages.js"></script>
+</body>
+</html>
