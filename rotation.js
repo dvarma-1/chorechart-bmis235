@@ -1,4 +1,4 @@
-// Shared chore-rotation logic, used by the web page (index.html) and by the
+// Shared chore-rotation logic, used by the web page (chart.html) and by the
 // reminder script (scripts/remind.mjs), so both always agree on who has what.
 
 const DAY_MS = 24 * 60 * 60 * 1000;

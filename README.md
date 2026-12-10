@@ -1,6 +1,6 @@
 # Chore Chart
 
-A shared chore chart for the apartment. Chores rotate to the next roommate every
+A shared chore chart for the apartment. The home page (`index.html`) explains the project; the chart itself is `chart.html`. Chores rotate to the next roommate every
 Sunday, and everyone gets reminders on their phone through the free
 [ntfy](https://ntfy.sh) app:
 
