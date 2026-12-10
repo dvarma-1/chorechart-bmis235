@@ -6,7 +6,7 @@
   <title>Test Run · Chore Chart</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="present">
   <header class="banner">
     <div class="banner-inner">
       <a class="brand" href="./">Chore Chart</a>
@@ -22,31 +22,45 @@
     </div>
   </header>
 
-  <main>
+  <section class="hero hero-small">
+    <p class="hero-badge">Testing</p>
     <h1>Test Run</h1>
-    <p class="subtitle">How I tested the chore chart and what I changed</p>
+    <p class="hero-tag">What I tested and what I changed</p>
+  </section>
 
-    <section class="box">
-      <h2>BEFORE TESTING</h2>
-      <p>The order and amount of chores each person had was wrong and unfair.</p>
-    </section>
-
-    <section class="box">
-      <h2>AFTER TESTING</h2>
-      <p>After my first trial I was able to add specific instructions for how the chores should be grouped and how often they should be switched.</p>
-    </section>
-
-    <section class="box">
-      <h2>CHECKING THE SCHEDULE</h2>
-      <p>I noticed Ava had the big bathroom two weeks in a row. I changed the order of the chores so no one gets the same chore two weeks in a row, and added automatic tests that check this for months ahead.</p>
-    </section>
-
-    <a class="button" href="./">&larr; Back to the presentation</a>
-    <a class="button" href="this-week.html">See the chore chart &rarr;</a>
+  <main class="deck">
+    <ol class="timeline">
+      <li class="slide reveal">
+        <span class="slide-num">01</span>
+        <div>
+          <h2>Before Testing</h2>
+          <p>Chore groups and amounts were unfair.</p>
+        </div>
+      </li>
+      <li class="slide reveal">
+        <span class="slide-num">02</span>
+        <div>
+          <h2>After Testing</h2>
+          <p>Added rules for how chores are grouped and how often they switch.</p>
+        </div>
+      </li>
+      <li class="slide reveal">
+        <span class="slide-num">03</span>
+        <div>
+          <h2>Checking the Schedule</h2>
+          <p>Ava had the big bathroom two weeks in a row, so I reordered the chores and added tests to stop repeats.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="deck-nav reveal">
+      <a class="button button-ghost" href="./">&larr; Back to the presentation</a>
+      <a class="button" href="this-week.html">See the chore chart &rarr;</a>
+    </div>
   </main>
 
   <footer>
     <p>&copy; 2026 Diya Varma</p>
   </footer>
+  <script src="present.js"></script>
 </body>
 </html>

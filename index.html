@@ -6,7 +6,7 @@
   <title>Chore Chart · BMIS 235 Project</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="present">
   <header class="banner">
     <div class="banner-inner">
       <a class="brand" href="./">Chore Chart</a>
@@ -22,52 +22,76 @@
     </div>
   </header>
 
-  <main>
+  <section class="hero">
+    <p class="hero-badge">BMIS 235 Project · Diya Varma</p>
     <h1>Chore Chart</h1>
-    <p class="subtitle">BMIS 235 project · Diya Varma</p>
+    <p class="hero-tag">Fair, automatic chores for our apartment.</p>
+    <a class="hero-cta" href="#problem">Start &darr;</a>
+  </section>
 
-    <section class="box">
-      <h2>THE PROBLEM</h2>
-      <p>The problem that we face in my apartment is the rotation of chores and making sure that everyone actually completes them.</p>
+  <main class="deck">
+    <section class="slide reveal" id="problem">
+      <span class="slide-num">01</span>
+      <div>
+        <h2>The Problem</h2>
+        <p class="statement">Keeping chores rotating fairly and making sure everyone actually does them.</p>
+      </div>
     </section>
 
-    <section class="box">
-      <h2>HOW I FOUND THE PROBLEM</h2>
-      <p>I noticed that people were often confused about which chores they had, or the week would get busy and people would forget to do their chores. The apartment would get super messy, and then we would do a major reset on Sunday.</p>
-      <p>My hope is to eliminate the super messy apartment and have a reminder that goes out about chores, so no one feels like they are being micromanaged and chores still get done on time.</p>
+    <section class="slide reveal">
+      <span class="slide-num">02</span>
+      <div>
+        <h2>How I Found the Problem</h2>
+        <ul class="points">
+          <li>People were confused about which chores they had.</li>
+          <li>Busy weeks meant chores got forgotten.</li>
+          <li>The apartment got messy until a big Sunday reset.</li>
+        </ul>
+        <p class="callout"><span class="label">My goal:</span> automatic reminders, so chores get done on time without anyone feeling micromanaged.</p>
+      </div>
     </section>
 
-    <section class="box">
-      <h2>HOW I KNOW MY SOLUTION WORKED</h2>
-      <p>My roommates can all download an app which sends them reminder notifications about their current chore, and the chart shows them the rotation, so there is no argument about who did which chore the previous week. This takes the responsibility and blame off whoever changes the chore chart. People now have no reason to argue about why their chore was not done, because they were sent a reminder and have concrete evidence of what they have done in the past.</p>
-      <p>Open the <span class="label">Test Run</span> card below to see what I found when I tested it and what I changed.</p>
+    <section class="slide reveal">
+      <span class="slide-num">03</span>
+      <div>
+        <h2>How I Know My Solution Worked</h2>
+        <ul class="points">
+          <li>Everyone gets chore reminders on their phone.</li>
+          <li>The chart shows the whole rotation, so there's no arguing over who did what.</li>
+          <li>No one has to be the "chore manager" anymore.</li>
+        </ul>
+      </div>
     </section>
 
+    <h2 class="deck-heading reveal">Explore the Project</h2>
     <div class="link-cards">
-      <a class="link-card" href="this-week.html">
+      <a class="link-card reveal" href="this-week.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg></span>
         <span class="kicker">My solution</span>
         <span class="link-card-title">The Chore Chart</span>
-        <span>A website that rotates everyone's chores every Sunday and sends each roommate reminders on their phone.</span>
+        <span>Rotates chores every Sunday and sends phone reminders.</span>
         <span class="go">Open the chart &rarr;</span>
       </a>
-      <a class="link-card" href="test-run.html">
+      <a class="link-card reveal" href="test-run.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
         <span class="kicker">Testing</span>
         <span class="link-card-title">Test Run</span>
-        <span>What was wrong before testing, what I changed after my first trial, and checking the schedule.</span>
+        <span>Before testing, after testing, and checking the schedule.</span>
         <span class="go">See the test run &rarr;</span>
       </a>
-      <a class="link-card" href="takeaways.html">
+      <a class="link-card reveal" href="takeaways.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
         <span class="kicker">Reflection</span>
         <span class="link-card-title">My Takeaways</span>
-        <span>What I learned from building and testing the chore chart.</span>
+        <span>What I learned building it.</span>
         <span class="go">Read my takeaways &rarr;</span>
       </a>
     </div>
   </main>
 
-
   <footer>
     <p>&copy; 2026 Diya Varma</p>
   </footer>
+  <script src="present.js"></script>
 </body>
 </html>

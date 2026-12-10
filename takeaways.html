@@ -6,7 +6,7 @@
   <title>My Takeaways · Chore Chart</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="present">
   <header class="banner">
     <div class="banner-inner">
       <a class="brand" href="./">Chore Chart</a>
@@ -22,26 +22,39 @@
     </div>
   </header>
 
-  <main>
+  <section class="hero hero-small">
+    <p class="hero-badge">Reflection</p>
     <h1>My Takeaways</h1>
-    <p class="subtitle">What I learned from building the chore chart</p>
+    <p class="hero-tag">What I learned</p>
+  </section>
 
-    <section class="box">
-      <h2>TAKEAWAYS</h2>
-      <ul>
-        <li><span class="label">Automating everyday problems is easy.</span> My main takeaway is that it is super easy to automate a solution to the everyday problems that I face.</li>
-        <li><span class="label">Building my own interface fits my needs.</span> Creating my own interface means it caters to my needs, instead of having to find an already-made platform that fits them.</li>
-        <li><span class="label">Double-check the details.</span> It is important to double-check all the details of the work I create and look for any oversights.</li>
-      </ul>
-    </section>
-
-    <a class="button" href="./">&larr; Back to the presentation</a>
-    <a class="button" href="this-week.html">See the chore chart &rarr;</a>
+  <main class="deck">
+    <div class="takeaways">
+      <section class="takeaway reveal">
+        <span class="slide-num">01</span>
+        <h2>Automating everyday problems is easy</h2>
+        <p>It's simple to automate fixes for problems I face every day.</p>
+      </section>
+      <section class="takeaway reveal">
+        <span class="slide-num">02</span>
+        <h2>Building my own fits my needs</h2>
+        <p>My own interface works the way I need, instead of settling for an existing app.</p>
+      </section>
+      <section class="takeaway reveal">
+        <span class="slide-num">03</span>
+        <h2>Double-check the details</h2>
+        <p>Always check the work for oversights.</p>
+      </section>
+    </div>
+    <div class="deck-nav reveal">
+      <a class="button button-ghost" href="./">&larr; Back to the presentation</a>
+      <a class="button" href="this-week.html">See the chore chart &rarr;</a>
+    </div>
   </main>
-
 
   <footer>
     <p>&copy; 2026 Diya Varma</p>
   </footer>
+  <script src="present.js"></script>
 </body>
 </html>
