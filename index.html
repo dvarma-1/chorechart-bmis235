@@ -65,7 +65,7 @@
 
   <script type="module">
     import {
-      FREQUENCY_LABELS, addDays, assignments, isDueOn, todayIn, topicFor, validate, weekStart,
+      FREQUENCY_LABELS, addDays, assignments, isDueOn, jobAssignments, todayIn, topicFor, validate, weekStart,
     } from "./rotation.js";
 
     const app = document.getElementById("app");
@@ -101,13 +101,20 @@
 
     function rotationTable(config, day, weeks) {
       const start = weekStart(config, day);
-      const head = el("tr", {}, el("th", {}, "Chore"));
+      const head = el("tr", {}, el("th", {}, "Chores"));
       const starts = Array.from({ length: weeks }, (_, i) => addDays(start, i * 7));
       for (const s of starts) head.append(el("th", {}, `Week of ${prettyDate(s, { month: "short", day: "numeric" })}`));
       const body = el("tbody");
-      config.chores.forEach((chore, i) => {
-        const row = el("tr", {}, el("td", {}, chore.name, el("br"), el("span", { class: "freq" }, FREQUENCY_LABELS[chore.frequency])));
-        for (const s of starts) row.append(el("td", {}, assignments(config, s)[i].people.join(" & ")));
+      config.jobs.forEach((job, j) => {
+        const label = el("td");
+        job.chores.forEach((chore, k) => {
+          if (k) label.append(el("br"));
+          const name = chore.alternates ? chore.alternates.join(" / ") : chore.name;
+          const freq = chore.alternates ? "alternates weekly" : FREQUENCY_LABELS[chore.frequency].toLowerCase();
+          label.append(name, " ", el("span", { class: "freq" }, `· ${freq}`));
+        });
+        const row = el("tr", {}, label);
+        for (const s of starts) row.append(el("td", {}, jobAssignments(config, s)[j].person));
         body.append(row);
       });
       return el("table", {}, el("thead", {}, head), body);

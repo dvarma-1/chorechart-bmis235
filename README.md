@@ -14,10 +14,11 @@ Edit `chores.json`:
 | Setting | What it does |
 | --- | --- |
 | `roommates` | Names, in rotation order. |
-| `chores` | Each chore has a `name` and a `frequency`: `daily`, `every2days` or `weekly`. |
-| `people` (optional) | How many roommates share a chore, e.g. `2` for a bathroom. |
-| `sameAs` (optional) | Give this chore to whoever has another chore, e.g. the dishmat goes with the dish rack. |
-| `rotationStart` | A Sunday (YYYY-MM-DD). In that week the first chore goes to the first roommate, the second chore to the second roommate, and so on. |
+| `jobs` | One set of chores per roommate. Each Sunday everyone moves on to the next job in the list. |
+| chore `frequency` | `daily`, `every2days` or `weekly`. |
+| chore in two jobs | A chore with the same name in two jobs (like a bathroom) is shared by the two people who have those jobs. |
+| chore `alternates` | Use instead of `name` for a chore that switches every other week, e.g. air fryer one week, towels and bath mats the next. |
+| `rotationStart` | A Sunday (YYYY-MM-DD). In that week the first job goes to the first roommate, the second job to the second roommate, and so on. |
 | `timezone` | The apartment's time zone, so "today" is the right day. |
 | `ntfyTopicPrefix` | The start of everyone's ntfy topic. Anyone who knows a topic name can read its reminders, so keep it hard to guess. |
 
