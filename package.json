@@ -1,0 +1,9 @@
+{
+  "name": "chorechart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "remind": "node scripts/remind.mjs",
+    "test": "node --test"
+  }
+}

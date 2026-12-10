@@ -1,0 +1,8 @@
+.git
+.github
+node_modules
+scripts
+*.test.js
+wrangler.jsonc
+package.json
+.assetsignore

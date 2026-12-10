@@ -1,1 +1,37 @@
-# chorechart-bmis235
+# Chore Chart
+
+A shared chore chart for the apartment. Chores rotate to the next roommate every
+Sunday, and everyone gets reminders on their phone through the free
+[ntfy](https://ntfy.sh) app:
+
+- **Sunday morning:** your chores for the week.
+- **Other days:** a reminder on each day one of your daily or every-2-days chores is due.
+
+## Changing roommates or chores
+
+Edit `chores.json`:
+
+| Setting | What it does |
+| --- | --- |
+| `roommates` | Names, in rotation order. |
+| `chores` | Each chore has a `name` and a `frequency`: `daily`, `every2days` or `weekly`. |
+| `people` (optional) | How many roommates share a chore, e.g. `2` for a bathroom. |
+| `sameAs` (optional) | Give this chore to whoever has another chore, e.g. the dishmat goes with the dish rack. |
+| `rotationStart` | A Sunday (YYYY-MM-DD). In that week the first chore goes to the first roommate, the second chore to the second roommate, and so on. |
+| `timezone` | The apartment's time zone, so "today" is the right day. |
+| `ntfyTopicPrefix` | The start of everyone's ntfy topic. Anyone who knows a topic name can read its reminders, so keep it hard to guess. |
+
+## How the reminders are sent
+
+`.github/workflows/reminders.yml` runs `scripts/remind.mjs` every morning at
+17:07 UTC (about 9 am Pacific). To test it, open the **Actions** tab, choose **Chore reminders**,
+click **Run workflow** and tick **dry run**.
+
+GitHub pauses scheduled workflows in a repository that has had no commits for 60
+days. If that happens, the Actions tab shows a button to turn it back on.
+
+## Running the tests
+
+```bash
+npm test
+```
