@@ -50,10 +50,14 @@ function mod(a, n) {
 }
 
 // The name a chore has in a given week. A chore with "alternates" switches
-// between those names every other week (e.g. air fryer one week, towels the next).
+// between those names every week (e.g. air fryer one week, towels the next).
+// After each full rotation the pattern skips one step, so the next time a
+// roommate gets this job they do the other chore and everyone takes turns on both.
 export function choreName(config, chore, dayString) {
   if (!chore.alternates) return chore.name;
-  return chore.alternates[mod(weekNumber(config, dayString), chore.alternates.length)];
+  const week = weekNumber(config, dayString);
+  const cycle = Math.floor(week / config.jobs.length);
+  return chore.alternates[mod(week + cycle, chore.alternates.length)];
 }
 
 // Who has each job in the week containing dayString.
