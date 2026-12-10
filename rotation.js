@@ -49,26 +49,35 @@ function mod(a, n) {
   return ((a % n) + n) % n;
 }
 
-// Who does each chore in the week containing dayString.
-// Every chore takes one "slot" per person it needs ("people", default 1), and
-// slots are handed out to the roommates in order. Each week everyone moves on
-// one slot, so over a full cycle each roommate does every chore.
-// A chore with "sameAs" goes to whoever has that other chore.
-export function assignments(config, dayString) {
+// The name a chore has in a given week. A chore with "alternates" switches
+// between those names every other week (e.g. air fryer one week, towels the next).
+export function choreName(config, chore, dayString) {
+  if (!chore.alternates) return chore.name;
+  return chore.alternates[mod(weekNumber(config, dayString), chore.alternates.length)];
+}
+
+// Who has each job in the week containing dayString.
+// A "job" is a set of chores one person does together for the week. Each
+// Sunday everyone moves on to the next job, so over a full cycle each roommate
+// does every job once.
+export function jobAssignments(config, dayString) {
   const week = weekNumber(config, dayString);
   const people = config.roommates;
-  let slot = 0;
-  const result = config.chores.map((chore) => {
-    if (chore.sameAs) return { ...chore, people: [] };
-    const count = chore.people || 1;
-    const assigned = [];
-    for (let k = 0; k < count; k++) assigned.push(people[mod(slot++ + week, people.length)]);
-    return { ...chore, people: assigned };
-  });
-  for (const chore of result) {
-    if (chore.sameAs) chore.people = result.find((c) => c.name === chore.sameAs).people;
+  return config.jobs.map((job, j) => ({ ...job, person: people[mod(j - week, people.length)] }));
+}
+
+// Every chore for the week, with everyone doing it. A chore that appears in
+// two jobs (like a bathroom) is shared by the two people who have those jobs.
+export function assignments(config, dayString) {
+  const byName = new Map();
+  for (const job of jobAssignments(config, dayString)) {
+    for (const chore of job.chores) {
+      const name = choreName(config, chore, dayString);
+      if (!byName.has(name)) byName.set(name, { ...chore, name, people: [] });
+      byName.get(name).people.push(job.person);
+    }
   }
-  return result;
+  return [...byName.values()];
 }
 
 // Is this chore due on dayString?
@@ -113,13 +122,20 @@ export function remindersFor(config, dayString) {
 
 export function validate(config) {
   const problems = [];
-  if (!Array.isArray(config.roommates) || config.roommates.length === 0) problems.push("Add at least one roommate.");
-  if (!Array.isArray(config.chores) || config.chores.length === 0) problems.push("Add at least one chore.");
-  const names = (config.chores || []).map((c) => c.name);
-  for (const c of config.chores || []) {
-    if (c.sameAs && !names.includes(c.sameAs)) problems.push(`"${c.name}" says sameAs "${c.sameAs}", but there is no chore with that name.`);
-    if (c.people && !(Number.isInteger(c.people) && c.people >= 1 && c.people <= (config.roommates || []).length)) problems.push(`"${c.name}" needs between 1 and ${(config.roommates || []).length} people.`);
-    if (!FREQUENCY_LABELS[c.frequency]) problems.push(`"${c.name}" has frequency "${c.frequency}"; use daily, every2days or weekly.`);
+  const people = config.roommates || [];
+  const jobs = config.jobs || [];
+  if (!Array.isArray(config.roommates) || people.length === 0) problems.push("Add at least one roommate.");
+  if (!Array.isArray(config.jobs) || jobs.length === 0) problems.push("Add at least one job.");
+  if (jobs.length && people.length && jobs.length !== people.length) {
+    problems.push(`There are ${people.length} roommates but ${jobs.length} jobs; there should be one job per roommate.`);
+  }
+  for (const [j, job] of jobs.entries()) {
+    if (!Array.isArray(job.chores) || job.chores.length === 0) problems.push(`Job ${j + 1} has no chores.`);
+    for (const c of job.chores || []) {
+      const label = c.name || (c.alternates || []).join(" / ");
+      if (!c.name && !(Array.isArray(c.alternates) && c.alternates.length)) problems.push(`A chore in job ${j + 1} needs a name.`);
+      if (!FREQUENCY_LABELS[c.frequency]) problems.push(`"${label}" has frequency "${c.frequency}"; use daily, every2days or weekly.`);
+    }
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.rotationStart || "") || !isSunday(config.rotationStart)) {
     problems.push("rotationStart must be a Sunday written as YYYY-MM-DD.");

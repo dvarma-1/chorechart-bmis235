@@ -1,16 +1,42 @@
 {
   "roommates": ["Diya", "Nora", "Molly", "Ava", "Hayley", "Olivia"],
 
-  "chores": [
-    { "name": "Wipe the counter and dining table", "frequency": "daily" },
-    { "name": "Empty the dish rack", "frequency": "daily" },
-    { "name": "Wash the dishmat", "frequency": "weekly", "sameAs": "Empty the dish rack" },
-    { "name": "Clean out the sink", "frequency": "daily" },
-    { "name": "Take out the trash", "frequency": "every2days" },
-    { "name": "Clean the big bathroom", "frequency": "weekly", "people": 2 },
-    { "name": "Clean the small bathroom", "frequency": "weekly", "people": 2 },
-    { "name": "Vacuum and Swiffer", "frequency": "weekly" },
-    { "name": "Clean the air fryer", "frequency": "weekly" }
+  "jobs": [
+    {
+      "chores": [
+        { "name": "Take out the trash", "frequency": "every2days" }
+      ]
+    },
+    {
+      "chores": [
+        { "name": "Empty the dish rack", "frequency": "daily" },
+        { "name": "Wash the dishmat", "frequency": "weekly" }
+      ]
+    },
+    {
+      "chores": [
+        { "name": "Clean the big bathroom", "frequency": "weekly" },
+        { "name": "Wipe the counter and dining table", "frequency": "daily" }
+      ]
+    },
+    {
+      "chores": [
+        { "name": "Clean the big bathroom", "frequency": "weekly" },
+        { "name": "Clean out the sink", "frequency": "daily" }
+      ]
+    },
+    {
+      "chores": [
+        { "name": "Clean the small bathroom", "frequency": "weekly" },
+        { "name": "Vacuum and Swiffer", "frequency": "weekly" }
+      ]
+    },
+    {
+      "chores": [
+        { "name": "Clean the small bathroom", "frequency": "weekly" },
+        { "alternates": ["Clean the air fryer", "Wash the communal towels and bath mats"], "frequency": "weekly" }
+      ]
+    }
   ],
 
   "rotationStart": "2026-12-13",
