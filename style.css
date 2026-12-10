@@ -97,6 +97,21 @@ td.chores { min-width: 16rem; }
 td.chores .freq { white-space: nowrap; }
 section.box a:not(.button) { color: var(--accent); font-weight: 600; }
 
+/* Presentation page: the two clickable cards */
+.link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.link-card {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1.4rem 1.5rem; border-radius: 12px;
+  background: #fff; border: 2px solid var(--line);
+  color: var(--ink); text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.link-card:hover, .link-card:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 18px rgba(184, 51, 106, 0.18); }
+.link-card .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.link-card-title { font-size: 1.35rem; font-weight: 700; }
+.link-card .go { margin-top: auto; padding-top: 0.5rem; color: var(--accent); font-weight: 600; }
+.todo { background: #fff8d6; border-left: 4px solid #e0b400; padding: 0.3rem 0.6rem; }
+
 /* Phones: keep the banner to one scrollable row so it doesn't cover the page */
 @media (max-width: 600px) {
   .banner-inner { flex-wrap: nowrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
