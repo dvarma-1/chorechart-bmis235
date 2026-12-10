@@ -97,20 +97,76 @@ td.chores { min-width: 16rem; }
 td.chores .freq { white-space: nowrap; }
 section.box a:not(.button) { color: var(--accent); font-weight: 600; }
 
-/* Presentation page: the two clickable cards */
-.link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-.link-card {
-  display: flex; flex-direction: column; gap: 0.4rem;
-  padding: 1.4rem 1.5rem; border-radius: 12px;
-  background: #fff; border: 2px solid var(--line);
-  color: var(--ink); text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+/* Presentation pages (home, test run, takeaways) */
+.present main.deck { max-width: 58rem; padding: 0 1.5rem 3rem; }
+.hero {
+  position: relative; overflow: hidden;
+  padding: 5.5rem 1.5rem 6rem; text-align: center; color: #fff;
+  background: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.16) 0 14rem, transparent 14rem),
+              radial-gradient(circle at 90% 90%, rgba(255,255,255,0.12) 0 18rem, transparent 18rem),
+              linear-gradient(135deg, #9c2a59, #b8336a 45%, #e0679a);
 }
-.link-card:hover, .link-card:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 18px rgba(184, 51, 106, 0.18); }
-.link-card .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.link-card-title { font-size: 1.35rem; font-weight: 700; }
-.link-card .go { margin-top: auto; padding-top: 0.5rem; color: var(--accent); font-weight: 600; }
-.todo { background: #fff8d6; border-left: 4px solid #e0b400; padding: 0.3rem 0.6rem; }
+.hero-small { padding: 3.5rem 1.5rem 4.5rem; }
+.hero h1 { margin: 0.4rem 0 0.6rem; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.hero-small h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
+.hero-badge { display: inline-block; margin: 0; padding: 0.35rem 1rem; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.hero-tag { max-width: 36rem; margin: 0 auto; font-size: clamp(1.1rem, 2.4vw, 1.35rem); opacity: 0.95; }
+.hero-cta { display: inline-block; margin-top: 2rem; padding: 0.75rem 1.6rem; border-radius: 999px; background: #fff; color: var(--accent); font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+.hero-cta:hover { transform: translateY(-2px); }
+
+.slide {
+  position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem;
+  margin: 2rem 0; padding: 2.5rem 2.75rem; border-radius: 18px;
+  background: #fff; box-shadow: 0 10px 30px rgba(156, 42, 89, 0.10);
+  font-size: 1.12rem; scroll-margin-top: 5rem;
+}
+.deck > .slide:first-child, .timeline > .slide:first-child, .takeaways { margin-top: -3rem; }
+.slide-num { font-size: 3.2rem; font-weight: 800; line-height: 1; color: var(--line); letter-spacing: -0.03em; }
+.slide h2, .takeaway h2 { margin: 0.2rem 0 0.9rem; font-size: 1.7rem; color: var(--accent); letter-spacing: -0.01em; }
+.slide p { margin: 0.75rem 0; }
+.statement { font-size: 1.45rem; font-weight: 600; line-height: 1.45; }
+.callout { padding: 1rem 1.25rem; border-left: 5px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-light); font-weight: 500; }
+
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline .slide:not(:last-child)::after { content: ""; position: absolute; left: 4.15rem; bottom: -2rem; width: 3px; height: 2rem; background: var(--line); }
+
+.takeaways { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.takeaway { padding: 2rem; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(156, 42, 89, 0.10); font-size: 1.08rem; border-top: 6px solid var(--accent); }
+.takeaway h2 { font-size: 1.35rem; margin-top: 0.75rem; }
+.takeaway p { margin: 0; }
+
+.deck-heading { margin: 3.5rem 0 1.25rem; text-align: center; font-size: 2rem; letter-spacing: -0.01em; }
+.link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.link-card {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding: 1.9rem 1.75rem; border-radius: 18px;
+  background: #fff; border: 2px solid transparent; box-shadow: 0 10px 30px rgba(156, 42, 89, 0.10);
+  color: var(--ink); text-decoration: none; font-size: 1.02rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.link-card:hover, .link-card:focus-visible { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 36px rgba(184, 51, 106, 0.22); }
+.card-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: 0.6rem; border-radius: 14px; background: var(--accent-light); }
+.card-icon svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.link-card .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.link-card-title { font-size: 1.5rem; font-weight: 750; }
+.link-card .go { margin-top: auto; padding-top: 0.75rem; color: var(--accent); font-weight: 700; }
+
+.deck-nav { margin-top: 2.5rem; text-align: center; }
+.button-ghost { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.button-ghost:hover { background: var(--accent-light); }
+
+/* Fade-in as you scroll (only when JavaScript and motion are on) */
+.animate .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.animate .reveal.shown { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  .slide { grid-template-columns: 1fr; gap: 0.25rem; padding: 1.75rem 1.4rem; font-size: 1.05rem; }
+  .slide-num { font-size: 2.4rem; }
+  .slide h2 { font-size: 1.4rem; }
+  .statement { font-size: 1.2rem; }
+  .timeline .slide:not(:last-child)::after { left: 2.2rem; }
+  .hero { padding: 3.5rem 1.25rem 4.5rem; }
+}
 
 /* Phones: keep the banner to one scrollable row so it doesn't cover the page */
 @media (max-width: 600px) {
