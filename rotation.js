@@ -141,6 +141,19 @@ export function validate(config) {
       if (!FREQUENCY_LABELS[c.frequency]) problems.push(`"${label}" has frequency "${c.frequency}"; use daily, every2days or weekly.`);
     }
   }
+  // Each Sunday everyone moves from one job to the next one in the list (and
+  // from the last job back to the first), so two jobs next to each other must
+  // not share a chore, or someone would do that chore two weeks in a row.
+  const namesOf = (job) => new Set((job.chores || []).flatMap((c) => (c.name ? [c.name] : c.alternates || [])));
+  if (jobs.length > 1) {
+    for (const [j, job] of jobs.entries()) {
+      const k = (j + 1) % jobs.length;
+      const next = namesOf(jobs[k]);
+      for (const name of namesOf(job)) {
+        if (next.has(name)) problems.push(`Jobs ${j + 1} and ${k + 1} both have "${name}", so someone would do it two weeks in a row. Move one of them so they aren't next to each other.`);
+      }
+    }
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.rotationStart || "") || !isSunday(config.rotationStart)) {
     problems.push("rotationStart must be a Sunday written as YYYY-MM-DD.");
   }

@@ -14,7 +14,7 @@ Edit `chores.json`:
 | Setting | What it does |
 | --- | --- |
 | `roommates` | Names, in rotation order. |
-| `jobs` | One set of chores per roommate. Each Sunday everyone moves on to the next job in the list. |
+| `jobs` | One set of chores per roommate. Each Sunday everyone moves on to the next job in the list (and from the last job back to the first). Two jobs next to each other can't share a chore, or someone would do it two weeks in a row; the tests catch this. |
 | chore `frequency` | `daily`, `every2days` or `weekly`. |
 | chore in two jobs | A chore with the same name in two jobs (like a bathroom) is shared by the two people who have those jobs. |
 | chore `alternates` | Use instead of `name` for a chore that switches every week, e.g. air fryer one week, towels and bath mats the next. After each full rotation it skips one switch, so everyone takes turns on both. |
