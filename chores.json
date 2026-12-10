@@ -1,13 +1,19 @@
 {
-  "roommates": ["Diya", "Roommate 2", "Roommate 3"],
+  "roommates": ["Diya", "Nora", "Molly", "Ava", "Hayley", "Olivia"],
 
   "chores": [
-    { "name": "Unload the dish rack", "frequency": "daily" },
+    { "name": "Wipe the counter and dining table", "frequency": "daily" },
+    { "name": "Empty the dish rack", "frequency": "daily" },
+    { "name": "Wash the dishmat", "frequency": "weekly", "sameAs": "Empty the dish rack" },
+    { "name": "Clean out the sink", "frequency": "daily" },
     { "name": "Take out the trash", "frequency": "every2days" },
-    { "name": "Clean the bathroom", "frequency": "weekly" }
+    { "name": "Clean the big bathroom", "frequency": "weekly", "people": 2 },
+    { "name": "Clean the small bathroom", "frequency": "weekly", "people": 2 },
+    { "name": "Vacuum and Swiffer", "frequency": "weekly" },
+    { "name": "Clean the air fryer", "frequency": "weekly" }
   ],
 
-  "rotationStart": "2026-12-06",
+  "rotationStart": "2026-12-13",
   "timezone": "America/New_York",
   "ntfyServer": "https://ntfy.sh",
   "ntfyTopicPrefix": "chores-918c1b5fd22d"

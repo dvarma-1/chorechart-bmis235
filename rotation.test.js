@@ -16,7 +16,7 @@ const config = {
   ntfyTopicPrefix: "t",
 };
 
-const who = (day) => assignments(config, day).map((c) => c.person).join("");
+const who = (day) => assignments(config, day).map((c) => c.people.join("")).join("");
 
 test("chores move to the next roommate each Sunday", () => {
   assert.equal(who("2026-12-06"), "ABC");
@@ -44,7 +44,42 @@ test("Sunday sends everyone their week; weekdays only what's due", () => {
   assert.deepEqual(tuesday.map((r) => r.person), ["A", "B"]);
 });
 
+const real = JSON.parse(readFileSync(new URL("./chores.json", import.meta.url)));
+
 test("the real chores.json is valid", () => {
-  const real = JSON.parse(readFileSync(new URL("./chores.json", import.meta.url)));
   assert.deepEqual(validate(real), []);
+});
+
+test("shared chores get two different people; the dishmat follows the dish rack", () => {
+  for (let w = 0; w < 12; w++) {
+    const day = `2026-12-${String(13 + (w % 3) * 7).padStart(2, "0")}`;
+    const week = assignments(real, day);
+    const get = (name) => week.find((c) => c.name === name).people;
+    const big = get("Clean the big bathroom"), small = get("Clean the small bathroom");
+    assert.equal(big.length, 2);
+    assert.notEqual(big[0], big[1]);
+    assert.equal(new Set([...big, ...small]).size, 4); // nobody does both bathrooms
+    assert.deepEqual(get("Wash the dishmat"), get("Empty the dish rack"));
+  }
+});
+
+test("over six weeks everyone takes each chore slot exactly once", () => {
+  const counts = {};
+  for (let w = 0; w < 6; w++) {
+    const day = new Date(Date.UTC(2026, 11, 13 + w * 7)).toISOString().slice(0, 10);
+    for (const c of assignments(real, day)) {
+      if (c.sameAs) continue;
+      for (const p of new Set(c.people)) counts[`${p}|${c.name}`] = (counts[`${p}|${c.name}`] || 0) + 1;
+    }
+  }
+  for (const p of real.roommates) {
+    assert.equal(counts[`${p}|Empty the dish rack`], 1);
+    assert.equal(counts[`${p}|Take out the trash`], 1);
+    assert.equal(counts[`${p}|Clean the big bathroom`], 2);
+  }
+});
+
+test("a sameAs pointing at a missing chore is reported", () => {
+  const bad = { ...config, chores: [...config.chores, { name: "X", frequency: "weekly", sameAs: "Nope" }] };
+  assert.equal(validate(bad).length, 1);
 });

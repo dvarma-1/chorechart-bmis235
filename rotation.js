@@ -50,14 +50,25 @@ function mod(a, n) {
 }
 
 // Who does each chore in the week containing dayString.
-// Each week, every chore moves on to the next roommate in the list.
+// Every chore takes one "slot" per person it needs ("people", default 1), and
+// slots are handed out to the roommates in order. Each week everyone moves on
+// one slot, so over a full cycle each roommate does every chore.
+// A chore with "sameAs" goes to whoever has that other chore.
 export function assignments(config, dayString) {
   const week = weekNumber(config, dayString);
   const people = config.roommates;
-  return config.chores.map((chore, i) => ({
-    ...chore,
-    person: people[mod(i + week, people.length)],
-  }));
+  let slot = 0;
+  const result = config.chores.map((chore) => {
+    if (chore.sameAs) return { ...chore, people: [] };
+    const count = chore.people || 1;
+    const assigned = [];
+    for (let k = 0; k < count; k++) assigned.push(people[mod(slot++ + week, people.length)]);
+    return { ...chore, people: assigned };
+  });
+  for (const chore of result) {
+    if (chore.sameAs) chore.people = result.find((c) => c.name === chore.sameAs).people;
+  }
+  return result;
 }
 
 // Is this chore due on dayString?
@@ -80,12 +91,16 @@ export function remindersFor(config, dayString) {
   const sunday = isSunday(dayString);
   return config.roommates
     .map((person) => {
-      const mine = week.filter((c) => c.person === person);
+      const mine = week.filter((c) => c.people.includes(person));
       const lines = [];
       const due = mine.filter((c) => c.frequency !== "weekly" && isDueOn(config, c, dayString));
       if (sunday && mine.length) {
         lines.push("Your chores this week:");
-        for (const c of mine) lines.push(`• ${c.name} (${FREQUENCY_LABELS[c.frequency].toLowerCase()})`);
+        for (const c of mine) {
+          const partners = c.people.filter((p) => p !== person);
+          const withText = partners.length ? `, with ${partners.join(" & ")}` : "";
+          lines.push(`• ${c.name} (${FREQUENCY_LABELS[c.frequency].toLowerCase()}${withText})`);
+        }
         if (due.length) lines.push("", `Due today: ${due.map((c) => c.name).join(", ")}`);
         return { person, title: "New week of chores", message: lines.join("\n") };
       }
@@ -100,7 +115,10 @@ export function validate(config) {
   const problems = [];
   if (!Array.isArray(config.roommates) || config.roommates.length === 0) problems.push("Add at least one roommate.");
   if (!Array.isArray(config.chores) || config.chores.length === 0) problems.push("Add at least one chore.");
+  const names = (config.chores || []).map((c) => c.name);
   for (const c of config.chores || []) {
+    if (c.sameAs && !names.includes(c.sameAs)) problems.push(`"${c.name}" says sameAs "${c.sameAs}", but there is no chore with that name.`);
+    if (c.people && !(Number.isInteger(c.people) && c.people >= 1 && c.people <= (config.roommates || []).length)) problems.push(`"${c.name}" needs between 1 and ${(config.roommates || []).length} people.`);
     if (!FREQUENCY_LABELS[c.frequency]) problems.push(`"${c.name}" has frequency "${c.frequency}"; use daily, every2days or weekly.`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.rotationStart || "") || !isSunday(config.rotationStart)) {

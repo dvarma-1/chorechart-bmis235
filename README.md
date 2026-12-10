@@ -15,6 +15,8 @@ Edit `chores.json`:
 | --- | --- |
 | `roommates` | Names, in rotation order. |
 | `chores` | Each chore has a `name` and a `frequency`: `daily`, `every2days` or `weekly`. |
+| `people` (optional) | How many roommates share a chore, e.g. `2` for a bathroom. |
+| `sameAs` (optional) | Give this chore to whoever has another chore, e.g. the dishmat goes with the dish rack. |
 | `rotationStart` | A Sunday (YYYY-MM-DD). In that week the first chore goes to the first roommate, the second chore to the second roommate, and so on. |
 | `timezone` | The apartment's time zone, so "today" is the right day. |
 | `ntfyTopicPrefix` | The start of everyone's ntfy topic. Anyone who knows a topic name can read its reminders, so keep it hard to guess. |
