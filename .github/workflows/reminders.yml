@@ -28,4 +28,4 @@ jobs:
         env:
           DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-          SITE_URL: https://dvarma-1.github.io/chorechart-bmis235/chart.html
+          SITE_URL: https://dvarma-1.github.io/chorechart-bmis235/this-week.html
