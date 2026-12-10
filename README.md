@@ -1,6 +1,6 @@
 # Chore Chart
 
-A shared chore chart for the apartment. The home page (`index.html`) explains the project. The chart is split into `chart.html` (this week), `next-week.html`, `rotation.html` and `reminders.html`, which share `style.css` and `pages.js`. Chores rotate to the next roommate every
+A shared chore chart for the apartment. The home page (`index.html`) explains the project. The chart is split into `this-week.html`, `next-week.html`, `rotation.html` and `reminders.html`, which share `style.css` and `pages.js`. Chores rotate to the next roommate every
 Sunday, and everyone gets reminders on their phone through the free
 [ntfy](https://ntfy.sh) app:
 
