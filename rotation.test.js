@@ -11,7 +11,7 @@ const config = {
     { name: "Bathroom", frequency: "weekly" },
   ],
   rotationStart: "2026-12-06",
-  timezone: "America/New_York",
+  timezone: "America/Los_Angeles",
   ntfyServer: "https://ntfy.sh",
   ntfyTopicPrefix: "t",
 };

@@ -24,7 +24,7 @@ Edit `chores.json`:
 ## How the reminders are sent
 
 `.github/workflows/reminders.yml` runs `scripts/remind.mjs` every morning at
-14:07 UTC. To test it, open the **Actions** tab, choose **Chore reminders**,
+17:07 UTC (about 9 am Pacific). To test it, open the **Actions** tab, choose **Chore reminders**,
 click **Run workflow** and tick **dry run**.
 
 GitHub pauses scheduled workflows in a repository that has had no commits for 60

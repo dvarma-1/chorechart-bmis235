@@ -6,11 +6,11 @@
   <title>Chore Chart</title>
   <style>
     :root {
-      --green: #2f5d50;
-      --green-light: #e3eee9;
+      --accent: #b8336a;
+      --accent-light: #fce4ef;
       --ink: #222;
       --muted: #666;
-      --line: #ddd;
+      --line: #f3c6d9;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,10 +20,10 @@
       flex-direction: column;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
-      background: #f7f7f5;
+      background: #fff6fa;
       line-height: 1.5;
     }
-    header, footer { padding: 1rem 1.5rem; background: var(--green); color: #fff; }
+    header, footer { padding: 1rem 1.5rem; background: var(--accent); color: #fff; }
     header h1 { margin: 0; font-size: 1.6rem; }
     header p { margin: 0.2rem 0 0; opacity: 0.85; }
     main { flex: 1; width: 100%; max-width: 48rem; margin: 0 auto; padding: 1.5rem; }
@@ -37,14 +37,14 @@
     .freq { color: var(--muted); font-size: 0.85rem; }
     .today {
       display: inline-block; margin-left: 0.3rem; padding: 0 0.45rem; border-radius: 999px;
-      background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 600;
+      background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600;
     }
     .none { color: var(--muted); font-style: italic; }
     table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
     th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
-    th { background: var(--green-light); font-weight: 600; }
+    th { background: var(--accent-light); font-weight: 600; }
     tr:last-child td { border-bottom: none; }
-    .subscribe code { background: var(--green-light); padding: 0.1rem 0.35rem; border-radius: 4px; word-break: break-all; }
+    .subscribe code { background: var(--accent-light); padding: 0.1rem 0.35rem; border-radius: 4px; word-break: break-all; }
     .subscribe ol { padding-left: 1.2rem; }
     .error { background: #fde8e8; border: 1px solid #f5b5b5; padding: 1rem; border-radius: 10px; }
   </style>

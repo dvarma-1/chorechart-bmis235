@@ -14,7 +14,7 @@
   ],
 
   "rotationStart": "2026-12-13",
-  "timezone": "America/New_York",
+  "timezone": "America/Los_Angeles",
   "ntfyServer": "https://ntfy.sh",
   "ntfyTopicPrefix": "chores-918c1b5fd22d"
 }

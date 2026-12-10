@@ -2,9 +2,9 @@ name: Chore reminders
 
 on:
   schedule:
-    # Every day at 14:07 UTC (9:07 am Eastern in winter, 10:07 am in summer).
+    # Every day at 17:07 UTC (9:07 am Pacific in winter, 10:07 am in summer).
     # GitHub may run scheduled jobs a few minutes late.
-    - cron: "7 14 * * *"
+    - cron: "7 17 * * *"
   workflow_dispatch:
     inputs:
       date:
