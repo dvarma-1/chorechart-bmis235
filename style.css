@@ -125,7 +125,7 @@ html:has(body.present) { scroll-behavior: smooth; }
   background: #fff; box-shadow: 0 10px 30px rgba(156, 42, 89, 0.10);
   font-size: 1.12rem; scroll-margin-top: 5rem;
 }
-.deck > .slide:first-child, .timeline > .slide:first-child, .takeaways { margin-top: -3rem; }
+
 .slide-num { font-size: 3.2rem; font-weight: 800; line-height: 1; color: var(--line); letter-spacing: -0.03em; }
 .slide h2, .takeaway h2 { margin: 0.2rem 0 0.9rem; font-size: 1.7rem; color: var(--accent); letter-spacing: -0.01em; }
 .slide p { margin: 0.75rem 0; }
@@ -169,6 +169,39 @@ html:has(body.present) { scroll-behavior: smooth; }
 .deck-nav { margin-top: 2.5rem; text-align: center; }
 .button-ghost { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .button-ghost:hover { background: var(--accent-light); }
+
+/* Title row (like a slide header): big title, course on the right, thick rule */
+.title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 2rem; margin: 2.5rem 0 2.25rem; padding-bottom: 1rem; border-bottom: 5px solid var(--accent); }
+.title-row h1 { margin: 0; font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; }
+.title-row p { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--muted); }
+
+/* Home page: points on the left, solid cards on the right */
+.present main.split-page { max-width: 72rem; padding: 0 1.75rem 3rem; }
+.split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: start; }
+.point { margin: 0 0 2rem; padding: 0.4rem 0 0.4rem 1.5rem; border-left: 6px solid var(--accent); font-size: 1.12rem; scroll-margin-top: 5rem; }
+.point-label { margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+.point-label span { color: var(--line); margin-right: 0.35rem; }
+.point .points { margin-top: 0.25rem; }
+.point .callout { margin-top: 1rem; }
+
+.cards-col { position: sticky; top: 5rem; display: flex; flex-direction: column; gap: 1.1rem; scroll-margin-top: 5rem; }
+.solid-card { display: block; padding: 1.6rem 1.75rem; border-radius: 18px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 26px rgba(156, 42, 89, 0.16); }
+.solid-card:hover, .solid-card:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(156, 42, 89, 0.28); }
+.solid-top { display: flex; align-items: center; gap: 0.6rem; }
+.solid-icon svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.solid-card .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.solid-title { display: block; margin: 0.45rem 0 0.6rem; font-size: 1.85rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.solid-card .card-points { margin: 0; padding-left: 1.15rem; }
+.solid-card .card-points li { margin: 0.15rem 0; }
+.solid-card .card-points li::marker { color: currentColor; }
+.solid-pink { background: var(--accent); color: #fff; }
+.solid-dark { background: #3b1f2c; color: #fff; }
+.solid-light { background: var(--accent-light); color: var(--accent-dark); border: 2px solid var(--line); }
+
+@media (max-width: 820px) {
+  .split { grid-template-columns: 1fr; }
+  .cards-col { position: static; }
+}
 
 /* Fade-in as you scroll (only when JavaScript and motion are on) */
 .animate .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
