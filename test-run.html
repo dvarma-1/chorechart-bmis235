@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test Run · Chore Chart</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-10e">
+  <link rel="stylesheet" href="style.css?v=2026-12-10f">
 </head>
 <body class="present">
   <header class="banner">
@@ -28,7 +28,7 @@
       <p>What I tested and what I changed</p>
     </header>
     <ol class="timeline">
-      <li class="slide reveal">
+      <li class="slide reveal" id="before">
         <span class="slide-num">01</span>
         <div>
           <h2>Before Testing</h2>
@@ -36,9 +36,10 @@
             <li>Chore groups were unfair</li>
             <li>Some people had too many chores</li>
           </ul>
+          <a class="next-btn" href="#after">Next &darr;</a>
         </div>
       </li>
-      <li class="slide reveal">
+      <li class="slide reveal" id="after">
         <span class="slide-num">02</span>
         <div>
           <h2>After Testing</h2>
@@ -46,9 +47,10 @@
             <li>Added rules for how chores are grouped</li>
             <li>Set how often each chore switches</li>
           </ul>
+          <a class="next-btn" href="#checking">Next &darr;</a>
         </div>
       </li>
-      <li class="slide reveal">
+      <li class="slide reveal" id="checking">
         <span class="slide-num">03</span>
         <div>
           <h2>Checking the Schedule</h2>
@@ -57,10 +59,11 @@
             <li>Fix: reordered the chores</li>
             <li>Added tests to stop repeats</li>
           </ul>
+          <a class="next-btn" href="#test-run-end">Next &darr;</a>
         </div>
       </li>
     </ol>
-    <div class="deck-nav reveal">
+    <div class="deck-nav reveal" id="test-run-end">
       <a class="button button-ghost" href="./">&larr; Back to the presentation</a>
       <a class="button" href="takeaways.html">See my key takeaways &rarr;</a>
     </div>
