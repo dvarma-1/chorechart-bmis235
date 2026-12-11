@@ -162,7 +162,9 @@ html:has(body.present) { scroll-behavior: smooth; }
 .card-icon svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .link-card .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .link-card-title { font-size: 1.5rem; font-weight: 750; }
-.link-card .go { margin-top: auto; padding-top: 0.75rem; color: var(--accent); font-weight: 700; }
+.link-card .go { align-self: flex-start; margin-top: auto; padding: 0.55rem 1.1rem; border-radius: 10px; background: var(--accent-light); color: var(--accent); font-weight: 700; transition: background 0.15s; }
+.link-card .card-points { margin-bottom: 0.9rem; }
+.link-card:hover .go, .link-card:focus-visible .go { background: #f8cfe0; }
 
 .deck-nav { margin-top: 2.5rem; text-align: center; }
 .button-ghost { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
