@@ -98,6 +98,11 @@ td.chores .freq { white-space: nowrap; }
 section.box a:not(.button) { color: var(--accent); font-weight: 600; }
 
 /* Presentation pages (home, test run, takeaways) */
+html:has(body.present) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(body.present) { scroll-behavior: auto; } }
+.next-btn { display: inline-block; margin-top: 1.25rem; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 18px rgba(184, 51, 106, 0.22); transition: transform 0.15s, background 0.15s; }
+.next-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.deck-heading { scroll-margin-top: 5rem; }
 .present main.deck { max-width: 58rem; padding: 0 1.5rem 3rem; }
 .hero {
   position: relative; overflow: hidden;
