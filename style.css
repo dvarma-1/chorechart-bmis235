@@ -167,6 +167,8 @@ html:has(body.present) { scroll-behavior: smooth; }
 .link-card:hover .go, .link-card:focus-visible .go { background: #f8cfe0; }
 
 .deck-nav { margin-top: 2.5rem; text-align: center; }
+.present-links { margin: -0.5rem 0 1.5rem; }
+.present-links .button { margin-top: 0; }
 .button-ghost { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .button-ghost:hover { background: var(--accent-light); }
 
