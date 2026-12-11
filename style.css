@@ -169,6 +169,7 @@ html:has(body.present) { scroll-behavior: smooth; }
 .deck-nav { margin-top: 2.5rem; text-align: center; }
 .present-links { margin: -0.5rem 0 1.5rem; }
 .present-links .button { margin-top: 0; }
+.nav-row + .nav-row { margin-top: 0.5rem; }
 .button-ghost { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .button-ghost:hover { background: var(--accent-light); }
 
