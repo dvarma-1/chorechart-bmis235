@@ -125,7 +125,12 @@ section.box a:not(.button) { color: var(--accent); font-weight: 600; }
 .slide h2, .takeaway h2 { margin: 0.2rem 0 0.9rem; font-size: 1.7rem; color: var(--accent); letter-spacing: -0.01em; }
 .slide p { margin: 0.75rem 0; }
 .statement { font-size: 1.45rem; font-weight: 600; line-height: 1.45; }
-.points { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.callout .points { margin-top: 0.3rem; }
+.takeaway .points { margin: 0; }
+.card-points { margin: 0; padding-left: 1.1rem; }
+.card-points li { margin: 0.2rem 0; }
+.card-points li::marker { color: var(--accent); }
+.points { margin: 0.5rem 0 0; padding-left: 1.2rem; list-style: disc; }
 .points li { margin: 0.45rem 0; }
 .points li::marker { color: var(--accent); }
 .callout { padding: 1rem 1.25rem; border-left: 5px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-light); font-weight: 500; }
