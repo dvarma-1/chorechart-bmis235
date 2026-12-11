@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chore Chart · BMIS 235 Project</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-10b">
+  <link rel="stylesheet" href="style.css?v=2026-12-10c">
 </head>
 <body class="present">
   <header class="banner">
@@ -22,83 +22,69 @@
     </div>
   </header>
 
-  <section class="hero">
-    <p class="hero-badge">BMIS 235 Project · Diya Varma</p>
-    <h1>Chore Chart</h1>
-    <p class="hero-tag">Fair, automatic chores for our apartment.</p>
-    <a class="hero-cta" href="#problem">Start &darr;</a>
-  </section>
+  <main class="split-page">
+    <header class="title-row">
+      <h1>Chore Chart</h1>
+      <p>BMIS 235 Project · Diya Varma</p>
+    </header>
 
-  <main class="deck">
-    <section class="slide reveal" id="problem">
-      <span class="slide-num">01</span>
-      <div>
-        <h2>The Problem</h2>
-        <ul class="points statement">
-          <li>Chores weren't rotating fairly.</li>
-          <li>Not everyone was getting them done.</li>
-        </ul>
-        <a class="next-btn" href="#found">Next &darr;</a>
-      </div>
-    </section>
-
-    <section class="slide reveal" id="found">
-      <span class="slide-num">02</span>
-      <div>
-        <h2>How I Found the Problem</h2>
-        <ul class="points">
-          <li>People were confused about which chores they had.</li>
-          <li>Busy weeks meant chores got forgotten.</li>
-          <li>The apartment got messy until a big Sunday reset.</li>
-        </ul>
-        <div class="callout">
-          <span class="label">My goal:</span>
-          <ul class="points">
-            <li>Automatic chore reminders</li>
-            <li>Chores done on time</li>
-            <li>No one feels micromanaged</li>
+    <div class="split">
+      <div class="points-col">
+        <section class="point reveal" id="problem">
+          <p class="point-label"><span>01</span> The Problem</p>
+          <ul class="points statement">
+            <li>Chores weren't rotating fairly.</li>
+            <li>Not everyone was getting them done.</li>
           </ul>
-        </div>
-        <a class="next-btn" href="#worked">Next &darr;</a>
-      </div>
-    </section>
+          <a class="next-btn" href="#found">Next &darr;</a>
+        </section>
 
-    <section class="slide reveal" id="worked">
-      <span class="slide-num">03</span>
-      <div>
-        <h2>How I Know My Solution Worked</h2>
-        <ul class="points">
-          <li>Everyone gets chore reminders on their phone.</li>
-          <li>The chart shows the whole rotation, so there's no arguing over who did what.</li>
-          <li>No one has to be the "chore manager" anymore.</li>
-        </ul>
-        <a class="next-btn" href="#explore">See the project &darr;</a>
-      </div>
-    </section>
+        <section class="point reveal" id="found">
+          <p class="point-label"><span>02</span> How I Found the Problem</p>
+          <ul class="points">
+            <li>People were confused about which chores they had.</li>
+            <li>Busy weeks meant chores got forgotten.</li>
+            <li>The apartment got messy until a big Sunday reset.</li>
+          </ul>
+          <div class="callout">
+            <span class="label">My goal:</span>
+            <ul class="points">
+              <li>Automatic chore reminders</li>
+              <li>Chores done on time</li>
+              <li>No one feels micromanaged</li>
+            </ul>
+          </div>
+          <a class="next-btn" href="#worked">Next &darr;</a>
+        </section>
 
-    <h2 class="deck-heading reveal" id="explore">Explore the Project</h2>
-    <div class="link-cards">
-      <a class="link-card reveal" href="this-week.html">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg></span>
-        <span class="kicker">My solution</span>
-        <span class="link-card-title">The Chore Chart</span>
-        <ul class="card-points"><li>Rotates every Sunday</li><li>Phone reminders</li></ul>
-        <span class="go">Open the chart &rarr;</span>
-      </a>
-      <a class="link-card reveal" href="test-run.html">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-        <span class="kicker">Testing</span>
-        <span class="link-card-title">Test Run</span>
-        <ul class="card-points"><li>Before testing</li><li>After testing</li><li>Checking the schedule</li></ul>
-        <span class="go">See the test run &rarr;</span>
-      </a>
-      <a class="link-card reveal" href="takeaways.html">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
-        <span class="kicker">Reflection</span>
-        <span class="link-card-title">My Takeaways</span>
-        <ul class="card-points"><li>Automating is easy</li><li>Building my own</li><li>Double-checking</li></ul>
-        <span class="go">Read my takeaways &rarr;</span>
-      </a>
+        <section class="point reveal" id="worked">
+          <p class="point-label"><span>03</span> How I Know My Solution Worked</p>
+          <ul class="points">
+            <li>Everyone gets chore reminders on their phone.</li>
+            <li>The chart shows the whole rotation, so there's no arguing over who did what.</li>
+            <li>No one has to be the "chore manager" anymore.</li>
+          </ul>
+          <a class="next-btn" href="#explore">See the project &darr;</a>
+        </section>
+      </div>
+
+      <nav class="cards-col" id="explore" aria-label="Explore the project">
+        <a class="solid-card solid-pink reveal" href="this-week.html">
+          <span class="solid-top"><span class="solid-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg></span><span class="kicker">My solution</span></span>
+          <span class="solid-title">The Chore Chart &rarr;</span>
+          <ul class="card-points"><li>Rotates every Sunday</li><li>Phone reminders</li></ul>
+        </a>
+        <a class="solid-card solid-dark reveal" href="test-run.html">
+          <span class="solid-top"><span class="solid-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span class="kicker">Testing</span></span>
+          <span class="solid-title">Test Run &rarr;</span>
+          <ul class="card-points"><li>Before testing</li><li>After testing</li><li>Checking the schedule</li></ul>
+        </a>
+        <a class="solid-card solid-light reveal" href="takeaways.html">
+          <span class="solid-top"><span class="solid-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="kicker">Reflection</span></span>
+          <span class="solid-title">My Takeaways &rarr;</span>
+          <ul class="card-points"><li>Automating is easy</li><li>Building my own</li><li>Double-checking</li></ul>
+        </a>
+      </nav>
     </div>
   </main>
 
