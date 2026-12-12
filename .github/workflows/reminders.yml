@@ -1,7 +1,7 @@
 name: Chore reminders
 # Runs that send a day's real reminders are called "Chore reminders"; the
 # backup run looks for one of those to know whether today's already went out.
-run-name: ${{ inputs.dry_run && 'Dry run' || inputs.date && format('Reminders for {0}', inputs.date) || 'Chore reminders' }}
+run-name: ${{ inputs.test_person && format('Test notification to {0}', inputs.test_person) || inputs.dry_run && 'Dry run' || inputs.date && format('Reminders for {0}', inputs.date) || 'Chore reminders' }}
 
 on:
   schedule:
@@ -21,6 +21,9 @@ on:
         description: "Only print the reminders, don't send them"
         type: boolean
         default: false
+      test_person:
+        description: "Send a test notification to just this roommate (e.g. Ava) instead of the reminders"
+        required: false
 
 # Never run two at once, so a late morning run and the backup can't both send.
 concurrency:
@@ -59,4 +62,5 @@ jobs:
         env:
           DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          TEST_PERSON: ${{ inputs.test_person }}
           SITE_URL: https://dvarma-1.github.io/chorechart-bmis235/this-week.html

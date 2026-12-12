@@ -4,6 +4,7 @@
 //   node scripts/remind.mjs              send today's reminders
 //   node scripts/remind.mjs 2026-12-13   send the reminders for that date
 //   DRY_RUN=1 node scripts/remind.mjs    print them instead of sending
+//   TEST_PERSON=Ava node scripts/remind.mjs   send a test notification to just Ava
 
 import { readFile } from "node:fs/promises";
 import { remindersFor, todayIn, topicFor, validate } from "../rotation.js";
@@ -19,7 +20,18 @@ if (problems.length) {
 const day = process.argv[2] || todayIn(config.timezone);
 const dryRun = Boolean(process.env.DRY_RUN);
 const siteUrl = process.env.SITE_URL || "";
-const reminders = remindersFor(config, day);
+const testPerson = (process.env.TEST_PERSON || "").trim();
+let reminders;
+if (testPerson) {
+  const person = config.roommates.find((p) => p.toLowerCase() === testPerson.toLowerCase());
+  if (!person) {
+    console.error(`"${testPerson}" isn't one of the roommates: ${config.roommates.join(", ")}`);
+    process.exit(1);
+  }
+  reminders = [{ person, title: "Test notification", message: "This is a test from the chore chart. If you can see this, your chore reminders are working!" }];
+} else {
+  reminders = remindersFor(config, day);
+}
 
 console.log(`${day}: ${reminders.length} reminder(s)${dryRun ? " (dry run, nothing sent)" : ""}`);
 
