@@ -1,7 +1,7 @@
 name: Chore reminders
 # Runs that send a day's real reminders are called "Chore reminders"; the
 # backup run looks for one of those to know whether today's already went out.
-run-name: ${{ inputs.dry_run && 'Dry run' || inputs.date && format('Reminders for {0}', inputs.date) || 'Chore reminders' }}
+run-name: ${{ inputs.test_person && format('Test notification to {0}', inputs.test_person) || inputs.dry_run && 'Dry run' || inputs.date && format('Reminders for {0}', inputs.date) || 'Chore reminders' }}
 
 on:
   schedule:
