@@ -1,10 +1,17 @@
 name: Chore reminders
+# Runs that send a day's real reminders are called "Chore reminders"; the
+# backup run looks for one of those to know whether today's already went out.
+run-name: ${{ inputs.dry_run && 'Dry run' || inputs.date && format('Reminders for {0}', inputs.date) || 'Chore reminders' }}
 
 on:
   schedule:
     # Every day at 17:07 UTC (9:07 am Pacific in winter, 10:07 am in summer).
     # GitHub may run scheduled jobs a few minutes late.
     - cron: "7 17 * * *"
+    # Backup at 19:37 UTC (11:37 am Pacific in winter). GitHub sometimes skips
+    # scheduled runs, so this one sends today's reminders only if no earlier
+    # run has sent them yet.
+    - cron: "37 19 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -18,15 +25,39 @@ on:
         description: "Send a test notification to just this roommate (e.g. Ava) instead of the reminders"
         required: false
 
+# Never run two at once, so a late morning run and the backup can't both send.
+concurrency:
+  group: chore-reminders
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   remind:
     runs-on: ubuntu-latest
     steps:
+      - name: Skip if today's reminders already went out
+        id: check
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=America/Los_Angeles date +%F)
+          since=$(date -u -d "TZ=\"America/Los_Angeles\" $today 00:00" +%FT%TZ)
+          sent=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/reminders.yml/runs?created=%3E%3D$since&status=success&per_page=50" \
+            --jq "[.workflow_runs[] | select(.display_title == \"Chore reminders\" and .id != $GITHUB_RUN_ID)] | length")
+          echo "Pacific date $today (since $since): $sent earlier run(s) already sent today's reminders"
+          if [ "$sent" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != 'true'
         with:
           node-version: 22
       - name: Send today's reminders
+        if: steps.check.outputs.skip != 'true'
         run: node scripts/remind.mjs $DATE
         env:
           DATE: ${{ inputs.date }}
