@@ -28,7 +28,7 @@ if (testPerson) {
     console.error(`"${testPerson}" isn't one of the roommates: ${config.roommates.join(", ")}`);
     process.exit(1);
   }
-  reminders = [{ person, title: "Test notification 🧹", message: "This is a test from the chore chart. If you can see this, your chore reminders are working!" }];
+  reminders = [{ person, title: "Test notification", message: "This is a test from the chore chart. If you can see this, your chore reminders are working!" }];
 } else {
   reminders = remindersFor(config, day);
 }
